@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 function Newform() {
-    const [formDtat, setformData] = useState({
+    const [formData, setformData] = useState({
         fullName: "",
         email: "",
         password: "",
@@ -16,84 +16,52 @@ function Newform() {
         noticePeriod: "",
     });
 
-    return (
-        <div className="flex justify-center items-center min-h-screen bg-gray-100">
 
-            <form className="border border-gray-300 rounded-lg shadow-lg p-6 bg-white w-full max-w-xl">
+    const { fullName, email, password, phone, headline, bio, location, skills, preferredJobTitle, expectedSalary, currentSalary, noticePeriod } = formData;
 
-                <h1 className="text-blue-600 text-3xl font-bold text-center mb-6 hover:text-blue-400">
-                    Form Register
-                </h1>
+    console.log("Full Name:", fullName);
+    console.log("Email:", email);
+    console.log("Password:", password);
+    console.log("Phone:", phone);
+    console.log("Headline:", headline);
+    console.log("Bio:", bio);
+    console.log("Location:", location);
+    console.log("Skills:", skills);
+    console.log("Preferred Job Title:", preferredJobTitle);
+    console.log("Expected Salary:", expectedSalary);
+    console.log("Current Salary:", currentSalary);
+    console.log("Notice Period:", noticePeriod);
 
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Full Name :</label>
-                    <input type="text" placeholder="enter user Full Name" className="w-full p-2 border rounded" />
-                </div>
 
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Email :</label>
-                    <input type="email" placeholder="enter user email" className="w-full p-2 border rounded" />
-                </div>
 
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Password :</label>
-                    <input type="password" placeholder="enter user password" className="w-full p-2 border rounded" />
-                </div>
+        const handlesumbit = () => {
+            
+            fetch("http://localhost:4000/create-user", {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ fullName, email, password, phone, headline, bio, location, skills, preferredJobTitle, expectedSalary, currentSalary, noticePeriod })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message)
 
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Phone :</label>
-                    <input type="number" placeholder="enter user phone Number" className="w-full p-2 border rounded" />
-                </div>
+                    }
+                    else {
+                        alert(data.message)
+                    }
+                })
+                .catch(err => {
+                    console.log("Error in fetch newform ")
+                }
+                )
+        }
 
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Headline :</label>
-                    <input type="text" placeholder="enter user headline" className="w-full p-2 border rounded" />
-                </div>
+      
+            
+        
+    }
 
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Bio :</label>
-                    <input type="text" placeholder="enter user Bio" className="w-full p-2 border rounded" />
-                </div>
-
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Location :</label>
-                    <input type="text" placeholder="enter user location" className="w-full p-2 border rounded" />
-                </div>
-
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Skills :</label>
-                    <input type="text" placeholder="enter user skills" className="w-full p-2 border rounded" />
-                </div>
-
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Preferred Job Title :</label>
-                    <input type="text" placeholder="enter preferredJobTitle" className="w-full p-2 border rounded" />
-                </div>
-
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Expected Salary :</label>
-                    <input type="number" placeholder="enter expectedSalary" className="w-full p-2 border rounded" />
-                </div>
-
-                <div className="flex p-2 gap-2">
-                    <label className="w-40">Current Salary :</label>
-                    <input type="number" placeholder="enter currentSalary" className="w-full p-2 border rounded" />
-                </div>
-
-                <div className="flex p-2 gap-2">
-                    <label>Notice Period :</label>
-                    <input type="number" placeholder="enter noticePeriod" className="px-4 py-1 p-2 border rounded" />
-                </div>
-
-                <div className="flex justify-center">
-                    <button className="text-white bg-blue-600 w-20 py-1 rounded">
-                        Submit
-                    </button>
-                </div>
-
-            </form>
-        </div>
-    );
-}
-
-export default Newform;
+    export default Newform;
